@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="RuedaLibre.controller.MainController"
+            styleClass="root-pane">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="header-bar">
+            <padding><Insets top="14" right="20" bottom="14" left="20"/></padding>
+            <Label text="TALLER CICLISTA RUEDALIBRE" styleClass="header-title"/>
+            <Label text="| Gestión de Mantenciones y Presupuestos" styleClass="header-subtitle"/>
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="370" styleClass="side-scroll">
+            <VBox spacing="10" styleClass="form-panel">
+                <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+                <Label text="1. Datos de la Orden y Bicicleta" styleClass="section-title"/>
+                <GridPane hgap="8" vgap="8">
+                    <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="N° Orden (OT):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtOrdenTrabajo" promptText="Ej: OT-UR0048" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Marca:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtMarca" promptText="Ej: Trek / Oxford" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Aro (16-29):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Spinner fx:id="spnAro" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Material:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="2. Especificaciones por Tipo" styleClass="section-title"/>
+                <GridPane hgap="8" vgap="8">
+                    <Label text="Freno (Urbana):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbFreno" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Accesorios:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbAccesorios" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Suspensión (MTB):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbSuspension" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Velocidades (7-12):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Spinner fx:id="spnVelocidades" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+                <Label text="3. Datos del Ciclista (Dueño)" styleClass="section-title"/>
+                <GridPane hgap="8" vgap="8">
+                    <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRut" promptText="17654321-8" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombreCiclista" promptText="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Teléfono (9 díg.):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTelefono" promptText="987654321" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Label fx:id="lblResumenDescuento" wrapText="true"
+                       text="Regla R4: 10% descuento automático si el ciclista registra 3 o más bicicletas."
+                       styleClass="badge-r4"/>
+
+                <HBox spacing="8">
+                    <Button text="Registrar" onAction="#onGuardar" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-primary"/>
+                    <Button text="Actualizar" onAction="#onActualizar" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-accent"/>
+                </HBox>
+                <HBox spacing="8">
+                    <Button text="Eliminar" onAction="#onEliminar" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-danger"/>
+                    <Button text="Limpiar" onAction="#onLimpiar" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="btn-secondary"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por OT, marca, estado o RUT/nombre del ciclista..." HBox.hgrow="ALWAYS" onKeyReleased="#onBuscar"/>
+                <Button text="Generar Checklist Seguridad" onAction="#onGenerarChecklist" styleClass="btn-accent"/>
+            </HBox>
+
+            <TableView fx:id="tblBicicletas" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colOt" text="Orden" prefWidth="88"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="75"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="85"/>
+                    <TableColumn fx:id="colAro" text="Aro" prefWidth="45"/>
+                    <TableColumn fx:id="colMaterial" text="Marco" prefWidth="75"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle Técnico" prefWidth="175"/>
+                    <TableColumn fx:id="colCiclista" text="Ciclista" prefWidth="150"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                    <TableColumn fx:id="colCosto" text="Costo Servicio" prefWidth="105"/>
+                </columns>
+            </TableView>
+
+            <VBox spacing="5">
+                <Label text="Pauta de Certificación de Seguridad (ICertificableSeguridad):" styleClass="section-title"/>
+                <TextArea fx:id="txtChecklist" prefRowCount="6" editable="false" promptText="Seleccione una bicicleta y presione 'Generar Checklist Seguridad'..."/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
